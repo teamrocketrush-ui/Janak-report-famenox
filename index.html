@@ -1,0 +1,1178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Janak Mehta — Show Report</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#211D3A;
+    --ink-soft:#716B92;
+    --purple-700:#4B3F8F;
+    --purple-500:#7B5CFA;
+    --blue-500:#3E7BFA;
+    --purple-100:#EFEAFE;
+    --blue-100:#E8F0FE;
+    --bg:#F6F5FC;
+    --card:#FFFFFF;
+    --line:#ECE9F7;
+    --shadow-sm:0 2px 10px rgba(75,63,143,0.06);
+    --shadow-md:0 12px 32px rgba(75,63,143,0.10);
+    --radius-lg:22px;
+    --radius-md:16px;
+    --radius-sm:12px;
+    --grad-brand:linear-gradient(135deg, var(--purple-700), var(--blue-500));
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto;}
+    *{transition:none !important; animation:none !important;}
+  }
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--ink);
+    font-family:'Montserrat', Arial, sans-serif;
+    font-size:17px;
+    line-height:1.65;
+  }
+  button{font-family:inherit;}
+  h1,h2,h3{
+    font-family:'Poppins', 'Montserrat', sans-serif;
+    color:var(--ink);
+    line-height:1.3;
+    letter-spacing:-0.01em;
+  }
+
+  /* ===== TOP BAR ===== */
+  .topbar{
+    background:var(--grad-brand);
+    color:#fff;
+    padding:1.6rem 2rem;
+    display:flex;
+    align-items:center;
+    gap:1rem;
+  }
+  .topbar-badge{
+    width:46px; height:46px; flex-shrink:0;
+    border-radius:14px;
+    background:rgba(255,255,255,0.18);
+    display:flex; align-items:center; justify-content:center;
+  }
+  .topbar-badge svg{width:26px; height:26px;}
+  .topbar h1{
+    color:#fff;
+    font-size:1.35rem;
+    font-weight:600;
+    margin:0;
+  }
+  .topbar span{
+    display:block;
+    font-size:0.92rem;
+    color:rgba(255,255,255,0.82);
+    margin-top:0.15rem;
+    font-weight:500;
+  }
+
+  /* ===== LAYOUT ===== */
+  .layout{
+    max-width:1180px;
+    margin:0 auto;
+    display:grid;
+    grid-template-columns:260px 1fr;
+    gap:1.75rem;
+    padding:2rem;
+    align-items:start;
+  }
+  nav.sidebar{
+    padding:0.5rem;
+    position:sticky;
+    top:2rem;
+    display:flex;
+    flex-direction:column;
+    gap:0.3rem;
+  }
+  .nav-select-wrap{display:none;}
+  .nav-item{
+    text-align:left;
+    background:transparent;
+    border:none;
+    border-radius:999px;
+    padding:0.8rem 1.15rem;
+    font-size:1rem;
+    font-weight:500;
+    color:var(--ink);
+    cursor:pointer;
+    min-height:48px;
+    transition:background 0.15s ease, color 0.15s ease;
+  }
+  .nav-item:hover{background:var(--purple-100);}
+  .nav-item:focus-visible{outline:3px solid var(--purple-500); outline-offset:1px;}
+  .nav-item--active{
+    background:var(--grad-brand);
+    color:#fff;
+    font-weight:600;
+    box-shadow:var(--shadow-sm);
+  }
+  .nav-item--overview{font-weight:600;}
+  .nav-heading{
+    margin:0.9rem 0 0.15rem 1.15rem;
+    font-size:0.78rem;
+    font-weight:600;
+    text-transform:uppercase;
+    letter-spacing:0.08em;
+    color:var(--ink-soft);
+  }
+
+  main#main{min-width:0;}
+
+  @media (max-width:860px){
+    .layout{grid-template-columns:1fr; padding:1.1rem;}
+    nav.sidebar{display:none;}
+    .nav-select-wrap{
+      display:block;
+      position:sticky; top:0; z-index:5;
+      background:var(--bg);
+      padding-bottom:0.75rem;
+    }
+    .nav-select-wrap label{
+      display:block;
+      font-size:0.9rem;
+      color:var(--ink-soft);
+      margin-bottom:0.4rem;
+      font-weight:500;
+    }
+    #navSelect{
+      width:100%;
+      font-family:inherit;
+      font-size:1.05rem;
+      padding:0.85rem 1rem;
+      border-radius:var(--radius-sm);
+      border:none;
+      background:var(--card);
+      color:var(--ink);
+      min-height:52px;
+      box-shadow:var(--shadow-sm);
+    }
+  }
+
+  /* ===== OVERVIEW PAGE ===== */
+  .page-title{
+    font-size:clamp(1.5rem, 3.5vw, 2rem);
+    font-weight:600;
+    margin:0.2rem 0 0.3rem;
+  }
+  .page-sub{
+    margin:0 0 1.5rem;
+    color:var(--ink-soft);
+    font-size:0.98rem;
+  }
+
+  .bigstat-grid{
+    display:grid;
+    grid-template-columns:repeat(4, 1fr);
+    gap:1rem;
+  }
+  .bigstat-grid--overview{margin-bottom:0.6rem;}
+  @media (max-width:700px){
+    .bigstat-grid{grid-template-columns:repeat(2, 1fr);}
+  }
+  .bigstat{
+    background:var(--card);
+    border-radius:var(--radius-md);
+    box-shadow:var(--shadow-sm);
+    padding:1.2rem 1.15rem;
+    display:flex;
+    flex-direction:column;
+    gap:0.3rem;
+  }
+  .bigstat-value{
+    font-family:'Poppins', sans-serif;
+    font-size:1.85rem;
+    font-weight:600;
+    color:var(--purple-700);
+  }
+  .bigstat-label{
+    font-size:0.88rem;
+    color:var(--ink-soft);
+    font-weight:500;
+  }
+
+  .panel{
+    background:var(--card);
+    border-radius:var(--radius-lg);
+    box-shadow:var(--shadow-sm);
+    padding:1.6rem;
+    margin-top:1.5rem;
+  }
+  .panel-title{
+    font-size:1.15rem;
+    font-weight:600;
+    margin:0 0 1.1rem;
+  }
+  .panel-footnote{
+    color:var(--ink-soft);
+    font-size:0.92rem;
+    margin:1rem 0 0;
+  }
+  .panel-footnote--muted{
+    font-style:italic;
+  }
+
+  .compare-row{
+    display:grid;
+    grid-template-columns:132px 1fr 96px;
+    align-items:center;
+    gap:0.8rem;
+    margin-bottom:0.65rem;
+  }
+  .compare-row:last-of-type{margin-bottom:0;}
+  .compare-label{font-weight:600; font-size:0.9rem;}
+  .compare-track{
+    height:20px;
+    background:var(--bg);
+    border-radius:999px;
+    overflow:hidden;
+  }
+  .compare-fill{height:100%; border-radius:999px;}
+  .compare-fill--yt{background:var(--blue-500);}
+  .compare-fill--ig{background:var(--purple-500);}
+  .compare-value{font-weight:600; text-align:right;}
+  .compare-fill--brand{background:var(--grad-brand);}
+
+  .chart-block{display:flex; flex-direction:column; margin-top:1rem;}
+  .panel-footnote--top{margin-top:0;}
+
+  .chip-row{
+    display:flex;
+    flex-wrap:wrap;
+    gap:0.75rem;
+    margin-bottom:0.4rem;
+  }
+  .chip{
+    flex:1 1 220px;
+    background:linear-gradient(135deg, var(--purple-100), var(--blue-100));
+    border-radius:var(--radius-sm);
+    padding:0.9rem 1.05rem;
+    display:flex;
+    flex-direction:column;
+    gap:0.2rem;
+  }
+  .chip-views{
+    font-family:'Poppins', sans-serif;
+    font-weight:600;
+    font-size:1.15rem;
+    color:var(--purple-700);
+  }
+  .chip-title{
+    font-style:italic;
+    font-size:0.92rem;
+    line-height:1.4;
+  }
+  .chip-guest{
+    font-size:0.82rem;
+    color:var(--ink-soft);
+    font-weight:500;
+  }
+
+  .glist{display:flex; flex-direction:column; gap:0.55rem;}
+  .glist-row{
+    display:grid;
+    grid-template-columns:1fr auto auto;
+    align-items:center;
+    gap:1.25rem;
+    width:100%;
+    text-align:left;
+    background:var(--bg);
+    border:none;
+    border-radius:var(--radius-sm);
+    padding:0.9rem 1.15rem;
+    cursor:pointer;
+    min-height:48px;
+    transition:background 0.15s ease, transform 0.15s ease;
+  }
+  .glist-row:hover{background:var(--purple-100); transform:translateY(-1px);}
+  .glist-row:focus-visible{outline:3px solid var(--purple-500); outline-offset:1px;}
+  .glist-name{font-weight:600; font-size:1rem;}
+  .glist-stat{
+    font-weight:600;
+    color:var(--purple-700);
+    text-align:right;
+    display:flex;
+    flex-direction:column;
+  }
+  .glist-stat-label{
+    font-weight:500;
+    font-size:0.76rem;
+    color:var(--ink-soft);
+  }
+  @media (max-width:600px){
+    .glist-row{grid-template-columns:1fr; gap:0.35rem;}
+    .glist-stat{flex-direction:row; justify-content:space-between; text-align:left;}
+  }
+
+  /* ===== GUEST DETAIL PAGE ===== */
+  .back-btn{
+    background:var(--card);
+    border:none;
+    border-radius:999px;
+    padding:0.7rem 1.2rem;
+    font-size:0.95rem;
+    color:var(--purple-700);
+    font-weight:600;
+    cursor:pointer;
+    margin-bottom:1.25rem;
+    min-height:44px;
+    box-shadow:var(--shadow-sm);
+    transition:transform 0.15s ease, box-shadow 0.15s ease;
+  }
+  .back-btn:hover{transform:translateY(-1px); box-shadow:var(--shadow-md);}
+  .back-btn:focus-visible{outline:3px solid var(--purple-500); outline-offset:1px;}
+
+  .guest-title{
+    font-size:clamp(1.6rem, 4vw, 2.15rem);
+    font-weight:600;
+    margin:0 0 0.35rem;
+  }
+  .guest-sub{
+    margin:0 0 1.25rem;
+    color:var(--ink-soft);
+    font-size:1rem;
+  }
+
+  /* ===== HIGHLIGHT CALLOUT ===== */
+  .highlight{
+    display:flex;
+    gap:0.9rem;
+    align-items:flex-start;
+    background:linear-gradient(135deg, var(--purple-100), var(--blue-100));
+    border-radius:var(--radius-md);
+    padding:1.15rem 1.35rem;
+    margin-bottom:1.5rem;
+  }
+  .highlight-icon{
+    flex-shrink:0;
+    width:34px; height:34px;
+    border-radius:50%;
+    background:var(--grad-brand);
+    color:#fff;
+    display:flex; align-items:center; justify-content:center;
+    font-size:1.05rem;
+  }
+  .highlight-label{
+    margin:0.15rem 0 0.2rem;
+    font-size:0.8rem;
+    font-weight:600;
+    text-transform:uppercase;
+    letter-spacing:0.06em;
+    color:var(--purple-700);
+  }
+  .highlight-text{
+    margin:0;
+    font-size:1rem;
+    line-height:1.55;
+    color:var(--ink);
+  }
+
+  .platform-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:1.5rem;
+  }
+  @media (max-width:820px){
+    .platform-grid{grid-template-columns:1fr;}
+  }
+
+  .platform-card{
+    background:var(--card);
+    border-radius:var(--radius-lg);
+    box-shadow:var(--shadow-sm);
+    padding:1.6rem;
+    position:relative;
+    overflow:hidden;
+  }
+  .platform-card::before{
+    content:"";
+    position:absolute;
+    top:0; left:0; right:0;
+    height:5px;
+  }
+  .platform-card--empty{display:flex; flex-direction:column; gap:0.75rem;}
+  .platform-card--yt::before{background:var(--blue-500);}
+  .platform-card--ig::before{background:var(--purple-500);}
+
+  .platform-head{
+    display:flex;
+    align-items:center;
+    gap:0.7rem;
+    margin-bottom:1.1rem;
+  }
+  .platform-head h3{margin:0; font-size:1.2rem; font-weight:600;}
+  .platform-icon{width:36px; height:36px; flex-shrink:0;}
+  .platform-icon--yt .pi-shape{fill:var(--blue-100);}
+  .platform-icon--yt .pi-mark{fill:var(--blue-500);}
+  .platform-icon--ig .pi-shape{fill:var(--purple-100);}
+  .platform-icon--ig .pi-mark-outline{fill:none; stroke:var(--purple-500); stroke-width:3;}
+  .platform-icon--ig .pi-mark{fill:var(--purple-500);}
+
+  .platform-card--yt .bigstat-value{color:var(--blue-500);}
+  .platform-card--ig .bigstat-value{color:var(--purple-500);}
+  .platform-card .bigstat-grid{grid-template-columns:1fr 1fr;}
+  .platform-card .bigstat{background:var(--bg); box-shadow:none; padding:0.9rem;}
+  .platform-card .bigstat-value{font-size:1.45rem;}
+
+  .top-moment{
+    margin:1.2rem 0 0;
+    font-size:0.98rem;
+    line-height:1.55;
+  }
+  .top-moment-label{
+    font-weight:600;
+    color:var(--ink-soft);
+  }
+  .top-moment-date{color:var(--ink-soft); font-size:0.9rem;}
+
+  .flag-note{
+    margin:0.6rem 0 0;
+    font-size:0.9rem;
+    color:var(--ink-soft);
+    font-style:italic;
+  }
+
+  .quote-wrap{margin-top:1.4rem; padding-top:1.2rem; border-top:1px solid var(--line);}
+  .quote-heading{
+    margin:0 0 0.6rem;
+    font-size:0.8rem;
+    font-weight:600;
+    text-transform:uppercase;
+    letter-spacing:0.06em;
+    color:var(--ink-soft);
+  }
+  .quote{
+    margin:0;
+    background:var(--bg);
+    border-radius:var(--radius-sm);
+    padding:1rem 1.15rem 0.9rem;
+    position:relative;
+  }
+  .quote--contrarian{box-shadow:inset 3px 0 0 #A3402D;}
+  .quote-mark{
+    position:absolute;
+    top:-0.3rem; left:0.55rem;
+    font-family:'Poppins', sans-serif;
+    font-size:2.4rem;
+    color:var(--line);
+    line-height:1;
+  }
+  .quote p{
+    margin:0 0 0.6rem;
+    padding-left:1.3rem;
+    font-style:italic;
+    font-size:1rem;
+    line-height:1.55;
+  }
+  .quote footer{
+    padding-left:1.3rem;
+    font-size:0.88rem;
+    color:var(--ink-soft);
+    font-weight:500;
+  }
+  .quote-caption{
+    margin:0.5rem 0 0;
+    font-size:0.88rem;
+    color:var(--ink-soft);
+    font-style:italic;
+  }
+  .empty-note{
+    color:var(--ink-soft);
+    font-style:italic;
+    margin:0;
+  }
+
+  footer.colophon{
+    text-align:center;
+    padding:2rem 1.5rem;
+    color:var(--ink-soft);
+    font-size:0.88rem;
+    font-weight:500;
+  }
+</style>
+</head>
+<body>
+
+  <header class="topbar">
+    <div class="topbar-badge">
+      <svg viewBox="0 0 24 24" fill="none"><path d="M4 12 L10 18 L20 6" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </div>
+    <div>
+      <h1>Quality Renaissance in India</h1>
+      <span>Your show's report, in one simple place</span>
+    </div>
+  </header>
+
+  <div class="layout">
+    <nav class="sidebar" id="nav" aria-label="Choose what to view"></nav>
+    <div class="nav-select-wrap">
+      <label for="navSelect">Choose what to view</label>
+      <select id="navSelect" aria-label="Choose what to view"></select>
+    </div>
+    <main id="main"></main>
+  </div>
+
+  <footer class="colophon">Prepared by RocketRush Partners</footer>
+
+<script>
+// ===== ACCOUNT-LEVEL SNAPSHOT =====
+const ACCOUNTS = {
+  youtube: {
+    label: "YouTube",
+    pulled: "Aug 6, 2026",
+    subscribers: 2919,
+    subsGrowth28d: 1024,
+    growthNote: "driven largely by the Ravichandran shorts run"
+  },
+  instagram: {
+    label: "Instagram",
+    pulled: "Aug 10, 2026",
+    followers: 12582
+  }
+};
+
+// ===== GUEST DATA =====
+// youtube: combined long-form + shorts totals (simplified headline metrics)
+// instagram: combined reel totals, or {unavailable:true} / {zero:true} for guests without data
+const GUESTS = [
+  {
+    id: "ravichandran",
+    name: "N. Ravichandran",
+    highlight: "His newest short is already the biggest single piece of content he has on YouTube \u2014 and it's still climbing, since YouTube hasn't finished counting its shares and watch time yet.",
+    youtube: {
+      views: 90521, shares: 243, watchHours: 586.8, subs: 135,
+      topLabel: "Top video", topTitle: "The Breakdown That Exposed a Broken System", topViews: 32951,
+      topNote: "Posted just one day before this report was pulled, so its numbers are still updating.",
+      comment: {
+        text: "Great man worked with shop floor humans and brought Lucas to a height. I worked in Lucas in his period for 20 years.",
+        author: "@kanthinatarajan447",
+        note: "From a former colleague."
+      }
+    },
+    instagram: {
+      unavailable: true,
+      note: "Instagram figures for N. Ravichandran weren't included in this report."
+    }
+  },
+  {
+    id: "jairam-varadaraj",
+    name: "Jairam Varadaraj",
+    highlight: "One video did the heavy lifting: \u201CWhy a \u20B91 Shampoo Sachet Beat Big Brands\u201D alone pulled in over 350,000 YouTube views and 227,000 Instagram views.",
+    youtube: {
+      views: 419037, shares: 1299, watchHours: 2581.8, subs: 1057,
+      topLabel: "Top short", topTitle: "Why a \u20B91 Shampoo Sachet Beat Big Brands", topViews: 351496,
+      topNote: null,
+      comment: {
+        text: "As a young and fresher mechanical engineer it's like motivation and real meaning and power of industries. And also I really liking the quality field because of you.",
+        author: null,
+        note: "A genuine viewer comment, standing out among a lot of noisy, political replies on this video."
+      }
+    },
+    instagram: {
+      posts: 10, views: 344926, likes: 5209, sharedSaved: 3327, newFollowers: 2173,
+      topLabel: "Top reel", topTitle: "Why a \u20B91 Shampoo Sachet Beat Big Brands", topViews: 227998, topDate: "Jun 29, 2026",
+      topNote: null,
+      comment: {
+        text: "Coimbatore to Globe brand behind ELGI - Respected Jayaram varadarajan chairman ELGi. They are manufacturing Sir compressor, Screw compressor, Motors, Borewell and Mining compressor etc.",
+        author: "@manojbq",
+        note: "A detailed, well-informed viewer comment."
+      }
+    }
+  },
+  {
+    id: "rc-bhargava",
+    name: "RC Bhargava",
+    highlight: "Instagram picked up sharply for RC Bhargava in the latest update \u2014 9 reels and nearly 158,000 views for the Apr 29\u2013May 28 window, well beyond the single reel counted in the original report.",
+    youtube: {
+      views: 18739, shares: 239, watchHours: 385.1, subs: 120,
+      topLabel: "Top short", topTitle: "Why Maruti Chose Suzuki", topViews: 4140,
+      topNote: null,
+      comment: {
+        text: "And successfully suppressed our Indian automobile industry and even obliterated automotive engineering for 3 decades with cheap unreliable featureless models with govt support.",
+        author: null,
+        note: "The most-discussed comment on this video \u2014 a critical view rather than praise. Shown here for balance.",
+        tone: "contrarian"
+      }
+    },
+    instagram: {
+      posts: 9, views: 157820, likes: 3172, sharedSaved: 702, newFollowers: 768,
+      topLabel: null, topTitle: null, topViews: null, topDate: null,
+      topNote: "This update covers Apr 29\u2013May 28, 2026 and reflects newly identified reels beyond the single one counted in the original report \u2014 a per-reel breakdown for this batch isn't in yet.",
+      comment: {
+        text: "Tata India was the quality car.",
+        author: "@__digvijaysinh",
+        note: "From \u201CGrowth begins when ego ends,\u201D one of the reels in this batch."
+      }
+    }
+  },
+  {
+    id: "tk-balaji",
+    name: "TK Balaji",
+    highlight: "With just 3 reels, TK Balaji is getting people to share, save, and follow at the strongest clip on the account relative to how little content he has \u2014 a good case for giving him more volume.",
+    youtube: {
+      views: 12476, shares: 267, watchHours: 855.9, subs: 158,
+      topLabel: "Top short", topTitle: "Why Execution Comes Before Questions", topViews: 1769,
+      topNote: null,
+      comment: {
+        text: "I had the privilege of closely working with Mr Balaji and used to marvel at his ability to guide and accomplish goals. His mentioning risk taking was evident in many decisions he took including making me, a civil engineer, to establish a major plating plant and to head a manufacturing plant in Pondicherry right from scratch. It was a pleasure to work for him in this great organisation.",
+        author: "@srinivasanp.s.724",
+        note: "From a former colleague."
+      }
+    },
+    instagram: {
+      posts: 3, views: 94480, likes: 2092, sharedSaved: 1798, newFollowers: 945,
+      topLabel: "Top reel", topTitle: "You don't learn by asking first. You learn by doing first.", topViews: 65569, topDate: "Apr 4, 2026",
+      topNote: null,
+      comment: {
+        text: "TVS follows TOYOTA, focusing on the process and not the result. If the SOP gets followed, the output would flow.",
+        author: "@ankurbhagat74",
+        note: "A substantive, well-informed comment."
+      }
+    }
+  },
+  {
+    id: "gopal-subramanyam",
+    name: "Gopal Subramanyam",
+    highlight: "Comments stayed quiet everywhere for Gopal Subramanyam \u2014 his top short and both Instagram reels drew zero comments, even though people did watch and share them. With only 2 reels so far, he's another guest where more clips \u2014 if they exist \u2014 could go a long way.",
+    youtube: {
+      views: 8642, shares: 52, watchHours: 152.9, subs: 27,
+      topLabel: "Top short", topTitle: "Political Freedom Isn't Enough for a Nation", topViews: 1395,
+      topNote: null,
+      comment: { empty: true, note: "No comments on this short." }
+    },
+    instagram: {
+      posts: 2, views: 5050, likes: 100, sharedSaved: 39, newFollowers: 15,
+      topLabel: "Top reel", topTitle: "Waiting years for a product was once normal in India", topViews: 2551, topDate: "Feb 10, 2026",
+      topNote: null,
+      comment: { empty: true, note: "Neither reel drew any comments." }
+    }
+  },
+  {
+    id: "muthuraman",
+    name: "B. Muthuraman",
+    highlight: "His Toyota plant-visit Instagram reel is the single biggest post on the whole Instagram account this period \u2014 627,660 views, more than his entire YouTube episode and shorts put together.",
+    youtube: {
+      views: 20055, shares: 376, watchHours: 829.4, subs: 181,
+      topLabel: "Top short", topTitle: "From Tamil-Medium Village School To Tata Steel MD", topViews: 2231,
+      topNote: null,
+      comment: {
+        text: "Whenever I heard him, his speech contains words of wisdom... Man is most complex machine.. I want Steel to become FMCG.. I want to be the owner of a Market rather than the owner of a mill.",
+        author: "@suvenduchakraborty3094",
+        note: "Quoting Mr. Muthuraman's own words back to him."
+      }
+    },
+    instagram: {
+      posts: 11, views: 677127, likes: 19826, sharedSaved: 11882, newFollowers: 3694,
+      topLabel: "Top reel", topTitle: "He began in the blast furnace department...", topViews: 627660, topDate: "Dec 31, 2025",
+      topNote: "The single biggest reel on the whole Instagram account this period.",
+      comment: {
+        text: "Having been born and brought up in Jamshedpur, especially in the era where the Quality revolution was going on the works floor. I agree 100% here... It was indeed a Golden Era of Tata Steel, Jamshedpur.",
+        author: null,
+        note: "A genuine, place-specific memory from someone who lived through that era."
+      }
+    }
+  },
+  {
+    id: "arun-bharat-ram",
+    name: "Arun Bharat Ram",
+    highlight: "Comments stayed minimal on both platforms \u2014 his top YouTube short had none, and \u201CSuperb \uD83D\uDC4C\u201D was the warmest of just 4 comments across all 12 Instagram reels.",
+    youtube: {
+      views: 30699, shares: 104, watchHours: 280.5, subs: 77,
+      topLabel: "Top short", topTitle: "Why Early Industrialists Thought Different from Today's Founders", topViews: 5749,
+      topNote: null,
+      comment: { empty: true, note: "No comments on this short." }
+    },
+    instagram: {
+      posts: 12, views: 52134, likes: 994, sharedSaved: 255, newFollowers: 359,
+      topLabel: "Top reel", topTitle: "Born into one of India's most respected industrial families...", topViews: 24082, topDate: "Sep 15, 2025",
+      topNote: null,
+      comment: {
+        text: "Superb \uD83D\uDC4C",
+        author: "@mihirjhaaa",
+        note: "Comments were minimal across all 12 reels; this is the warmest one available."
+      }
+    }
+  },
+  {
+    id: "arun-maira",
+    name: "Arun Maira",
+    highlight: "\u201CWhy Indian Managers Must First Be LEARNERS\u201D became his best-performing single piece of content on YouTube, overtaking an earlier short about the Planning Commission.",
+    youtube: {
+      views: 225134, shares: 711, watchHours: 3694.2, subs: 496,
+      topLabel: "Top short", topTitle: "Why Indian Managers Must First Be LEARNERS", topViews: 146747,
+      topNote: null,
+      comment: {
+        text: "Another JRD anecdote \u2014 during the fifties when the super brilliant Sumant Moolgaonkar, who was picked by JRD, was in Delhi on work, he came to know that JRD was also in Delhi and asked him to accompany him to the meetup with PM Nehru. The moment the meeting started, Nehru was only talking to JRD, till JRD reminded Nehru that Sumant had accompanied him.",
+        author: "@snfab1",
+        note: "A detailed, well-informed historical memory."
+      }
+    },
+    instagram: {
+      posts: 11, views: 289247, likes: 3773, sharedSaved: 1446, newFollowers: 1494,
+      topLabel: "Top reel", topTitle: "One Phone Call from Manmohan Singh...", topViews: 163110, topDate: "Sep 4, 2025",
+      topNote: null,
+      comment: { empty: true, note: "Most reels drew very few comments, and the few there were weren't clear praise \u2014 shown honestly rather than picking one that doesn't fit." }
+    }
+  },
+  {
+    id: "ramanathan",
+    name: "Ramanathan",
+    highlight: "Only 2 reels exist for Ramanathan so far \u2014 too small a sample to judge what's working, but if there's more usable footage from his episode, this account would likely benefit from it.",
+    youtube: {
+      views: 1811, shares: 134, watchHours: 217.3, subs: 101,
+      topLabel: "Episode", topTitle: null, topViews: null,
+      topNote: null,
+      comment: {
+        text: "Very informative and interesting. Due respect to you both.",
+        author: "@dipeshshrestha3879",
+        note: null
+      }
+    },
+    instagram: {
+      posts: 2, views: 40997, likes: 308, sharedSaved: 66, newFollowers: 209,
+      topLabel: "Top reel", topTitle: "Startups are obsessed with speed...", topViews: 23250, topDate: "May 21, 2025",
+      topNote: null,
+      comment: {
+        text: "Very well said \u2705\uFE0F",
+        author: "@atharv.vivek.shukla",
+        note: "The only comment across both reels."
+      }
+    }
+  },
+  {
+    id: "kano",
+    name: "Dr. Noriaki Kano",
+    highlight: "No Instagram activity was found for Dr. Kano in this window, and his YouTube episode didn't draw any genuine viewer comments either \u2014 a real but quiet footprint so far.",
+    youtube: {
+      views: 799, shares: 44, watchHours: 85.4, subs: 20,
+      topLabel: "Episode", topTitle: null, topViews: null,
+      topNote: null,
+      comment: { empty: true, note: "No genuine viewer comments found on this episode." }
+    },
+    instagram: {
+      zero: true,
+      note: "No Instagram reels were found for Dr. Kano in this period."
+    }
+  },
+  {
+    id: "kiran-deshmukh",
+    name: "Kiran Deshmukh",
+    highlight: "No Instagram reels were found for Kiran Deshmukh in this window \u2014 his presence so far is YouTube-only.",
+    youtube: {
+      views: 708, shares: 31, watchHours: 96.4, subs: 15,
+      topLabel: "Episode", topTitle: null, topViews: null,
+      topNote: null,
+      comment: {
+        text: "As a young and fresher mechanical engineer it's like motivation and real meaning and power of industries. And also I really liking the quality field because of you.",
+        author: "@daus8436",
+        note: null
+      }
+    },
+    instagram: {
+      zero: true,
+      note: "No Instagram reels were found for Kiran Deshmukh in this period."
+    }
+  }
+];
+
+const GENERAL_NOTE = "Janak also posts his own solo reflections on Instagram \u2014 39 reels not tied to any guest, plus a couple of event announcements. Those aren't counted above since they're not about a specific guest.";
+
+// ===== CONTENT PATTERNS (what's working on Instagram) =====
+const PATTERNS = {
+  intro: "Across the account, the same shape of story keeps outperforming everything else \u2014 and a few simple patterns point to where the next round of content should go.",
+  anecdotes: [
+    { guest: "B. Muthuraman", title: "The Toyota JMD blast-furnace story", views: 627660 },
+    { guest: "Jairam Varadaraj", title: "Why a \u20B91 Shampoo Sachet Beat Big Brands", views: 227998 },
+    { guest: "Arun Maira", title: "One Phone Call from Manmohan Singh", views: 163110 }
+  ],
+  anecdoteNote: "Each one opens with a specific, almost cinematic detail \u2014 a plant visit, a price point, a phone call \u2014 rather than a general leadership lesson.",
+  generalViews: 374149,
+  generalCount: 39,
+  generalNote: "Janak's own solo reflections on TQM and leadership still pull real volume, but at a noticeably lower share rate \u2014 people watch them, but pass along the specific guest stories more.",
+  standoutNote: "TK Balaji and B. Muthuraman are the two clearest proof points for this content type: TK Balaji's 3 reels are getting shared, saved, and followed at the strongest rate on the account for how little content he has, and Muthuraman combines that same pull with the account's biggest reach.",
+  commentNote: "The reels that draw real comments \u2014 not just emoji \u2014 are the ones with a specific, place-based story people can react to: Muthuraman's Jamshedpur post drew a genuine first-person memory, and Jairam Varadaraj's family-business post drew a detailed comment about ELGi's product line. Arun Maira's reels get strong views but rarely spark that kind of conversation, and occasionally draw a critical comment instead of a warm one.",
+  bottomLine: "Lean into named, specific, surprising stories over general advice \u2014 and give TK Balaji and B. Muthuraman more volume, since they're the clearest proof this content type works. Ramanathan, Gopal Subramanyam, Dr. Kano and Kiran Deshmukh still look under-supplied on Instagram relative to their potential, not underperforming \u2014 worth checking if more usable footage exists for any of them."
+};
+
+const REEL_COUNTS = [
+  { name: "Arun Bharat Ram", count: 12 },
+  { name: "B. Muthuraman", count: 11 },
+  { name: "Arun Maira", count: 11 },
+  { name: "Jairam Varadaraj", count: 10 },
+  { name: "RC Bhargava", count: 9 },
+  { name: "TK Balaji", count: 3 },
+  { name: "Gopal Subramanyam", count: 2 },
+  { name: "Ramanathan", count: 2 },
+  { name: "Dr. Noriaki Kano", count: 0 },
+  { name: "Kiran Deshmukh", count: 0 }
+];
+// ===== HELPERS =====
+function fmt(n) {
+  if (n === null || n === undefined) return "\u2014";
+  return n.toLocaleString("en-IN");
+}
+function fmtHrs(n) {
+  if (n === null || n === undefined) return "\u2014";
+  return n.toLocaleString("en-IN", { maximumFractionDigits: 0 }) + " hrs";
+}
+
+function totalYouTubeViews() {
+  return GUESTS.reduce((sum, g) => sum + g.youtube.views, 0);
+}
+function totalInstagramViews() {
+  return GUESTS.reduce((sum, g) => {
+    if (g.instagram && !g.instagram.unavailable && !g.instagram.zero) return sum + g.instagram.views;
+    return sum;
+  }, 0);
+}
+function combinedGuestViews(g) {
+  const ig = g.instagram && !g.instagram.unavailable && !g.instagram.zero ? g.instagram.views : 0;
+  return g.youtube.views + ig;
+}
+
+// ===== SMALL BUILDING BLOCKS =====
+function bigStat(value, label) {
+  return `
+    <div class="bigstat">
+      <span class="bigstat-value">${value}</span>
+      <span class="bigstat-label">${label}</span>
+    </div>`;
+}
+
+function platformIcon(kind) {
+  if (kind === "youtube") {
+    return `<svg viewBox="0 0 48 48" class="platform-icon platform-icon--yt" aria-hidden="true">
+      <rect x="4" y="10" width="40" height="28" rx="7" class="pi-shape"/>
+      <path d="M20 18 L31 24 L20 30 Z" class="pi-mark"/>
+    </svg>`;
+  }
+  return `<svg viewBox="0 0 48 48" class="platform-icon platform-icon--ig" aria-hidden="true">
+    <rect x="6" y="6" width="36" height="36" rx="10" class="pi-shape"/>
+    <circle cx="24" cy="24" r="8" class="pi-mark-outline"/>
+    <circle cx="34" cy="14" r="2.4" class="pi-mark"/>
+  </svg>`;
+}
+
+function quoteCard(comment, platformClass) {
+  if (comment.empty) {
+    return `<p class="empty-note">${comment.note}</p>`;
+  }
+  const toneClass = comment.tone === "contrarian" ? " quote--contrarian" : "";
+  return `
+    <blockquote class="quote ${platformClass}${toneClass}">
+      <span class="quote-mark" aria-hidden="true">\u201C</span>
+      <p>${comment.text}</p>
+      <footer>${comment.author ? comment.author : "A viewer"}</footer>
+    </blockquote>
+    ${comment.note ? `<p class="quote-caption">${comment.note}</p>` : ""}`;
+}
+
+// ===== YOUTUBE CARD =====
+function youtubeCard(g) {
+  const y = g.youtube;
+  const topLine = y.topTitle
+    ? `<p class="top-moment"><span class="top-moment-label">${y.topLabel}:</span> \u201C${y.topTitle}\u201D \u2014 <strong>${fmt(y.topViews)} views</strong></p>`
+    : `<p class="top-moment"><span class="top-moment-label">${y.topLabel}</span></p>`;
+  return `
+    <section class="platform-card platform-card--yt">
+      <div class="platform-head">
+        ${platformIcon("youtube")}
+        <h3>YouTube</h3>
+      </div>
+      <div class="bigstat-grid">
+        ${bigStat(fmt(y.views), "Views")}
+        ${bigStat(fmt(y.shares), "Shares")}
+        ${bigStat(fmtHrs(y.watchHours), "Hours watched")}
+        ${bigStat(fmt(y.subs), "New subscribers")}
+      </div>
+      ${topLine}
+      ${y.topNote ? `<p class="flag-note">${y.topNote}</p>` : ""}
+      <div class="quote-wrap">
+        <p class="quote-heading">What someone said</p>
+        ${quoteCard(y.comment, "quote--yt")}
+      </div>
+    </section>`;
+}
+
+// ===== INSTAGRAM CARD =====
+function instagramCard(g) {
+  const ig = g.instagram;
+  if (!ig || ig.unavailable) {
+    return `
+      <section class="platform-card platform-card--ig platform-card--empty">
+        <div class="platform-head">
+          ${platformIcon("instagram")}
+          <h3>Instagram</h3>
+        </div>
+        <p class="empty-note">${ig ? ig.note : "No Instagram data for this guest."}</p>
+      </section>`;
+  }
+  if (ig.zero) {
+    return `
+      <section class="platform-card platform-card--ig platform-card--empty">
+        <div class="platform-head">
+          ${platformIcon("instagram")}
+          <h3>Instagram</h3>
+        </div>
+        <p class="empty-note">${ig.note}</p>
+      </section>`;
+  }
+  const topLine = ig.topTitle
+    ? `<p class="top-moment"><span class="top-moment-label">${ig.topLabel}:</span> \u201C${ig.topTitle}\u201D \u2014 <strong>${fmt(ig.topViews)} views</strong>${ig.topDate ? ` <span class="top-moment-date">(${ig.topDate})</span>` : ""}</p>`
+    : "";
+  return `
+    <section class="platform-card platform-card--ig">
+      <div class="platform-head">
+        ${platformIcon("instagram")}
+        <h3>Instagram</h3>
+      </div>
+      <div class="bigstat-grid">
+        ${bigStat(fmt(ig.views), "Views")}
+        ${bigStat(fmt(ig.likes), "Likes")}
+        ${bigStat(fmt(ig.sharedSaved), "Shared &amp; saved")}
+        ${bigStat(fmt(ig.newFollowers), "New followers")}
+      </div>
+      ${topLine}
+      ${ig.topNote ? `<p class="flag-note">${ig.topNote}</p>` : ""}
+      <div class="quote-wrap">
+        <p class="quote-heading">What someone said</p>
+        ${quoteCard(ig.comment, "quote--ig")}
+      </div>
+    </section>`;
+}
+
+function renderHighlight(g) {
+  if (!g.highlight) return "";
+  return `
+    <div class="highlight">
+      <span class="highlight-icon" aria-hidden="true">&#10022;</span>
+      <div>
+        <p class="highlight-label">Worth knowing</p>
+        <p class="highlight-text">${g.highlight}</p>
+      </div>
+    </div>`;
+}
+
+// ===== GUEST DETAIL PAGE =====
+function renderGuestPage(g) {
+  return `
+    <button class="back-btn" id="backBtn" type="button">&larr; Back to overview</button>
+    <h2 class="guest-title">${g.name}</h2>
+    <p class="guest-sub">${fmt(combinedGuestViews(g))} combined views across YouTube and Instagram</p>
+    ${renderHighlight(g)}
+    <div class="platform-grid">
+      ${youtubeCard(g)}
+      ${instagramCard(g)}
+    </div>`;
+}
+
+// ===== OVERVIEW PAGE =====
+function compareBar() {
+  const yt = totalYouTubeViews();
+  const ig = totalInstagramViews();
+  const max = Math.max(yt, ig);
+  const ytPct = Math.round((yt / max) * 100);
+  const igPct = Math.round((ig / max) * 100);
+  return `
+    <section class="panel">
+      <h3 class="panel-title">Views so far, by platform</h3>
+      <div class="compare-row">
+        <span class="compare-label">YouTube</span>
+        <div class="compare-track"><div class="compare-fill compare-fill--yt" style="width:${ytPct}%"></div></div>
+        <span class="compare-value">${fmt(yt)}</span>
+      </div>
+      <div class="compare-row">
+        <span class="compare-label">Instagram</span>
+        <div class="compare-track"><div class="compare-fill compare-fill--ig" style="width:${igPct}%"></div></div>
+        <span class="compare-value">${fmt(ig)}</span>
+      </div>
+      <p class="panel-footnote">Instagram figures cover 8 of the 11 guests \u2014 see the notes below for who and why.</p>
+    </section>`;
+}
+
+function guestListRow(g) {
+  const igViews = g.instagram && !g.instagram.unavailable && !g.instagram.zero ? fmt(g.instagram.views) : "\u2014";
+  return `
+    <button class="glist-row" data-id="${g.id}" type="button">
+      <span class="glist-name">${g.name}</span>
+      <span class="glist-stat"><span class="glist-stat-label">YouTube</span>${fmt(g.youtube.views)}</span>
+      <span class="glist-stat"><span class="glist-stat-label">Instagram</span>${igViews}</span>
+    </button>`;
+}
+
+function renderOverviewPage() {
+  return `
+    <h2 class="page-title">Hello \u2014 here's how the show is doing</h2>
+    <p class="page-sub">YouTube updated ${ACCOUNTS.youtube.pulled} &middot; Instagram updated ${ACCOUNTS.instagram.pulled}</p>
+
+    <div class="bigstat-grid bigstat-grid--overview">
+      ${bigStat(fmt(ACCOUNTS.youtube.subscribers), "YouTube subscribers")}
+      ${bigStat(fmt(ACCOUNTS.instagram.followers), "Instagram followers")}
+      ${bigStat(fmt(totalYouTubeViews() + totalInstagramViews()), "Combined views, all guests")}
+      ${bigStat(String(GUESTS.length), "Guests covered")}
+    </div>
+    <p class="panel-footnote">YouTube subscribers grew by ${fmt(ACCOUNTS.youtube.subsGrowth28d)} in the last 28 days, ${ACCOUNTS.youtube.growthNote}.</p>
+
+    ${compareBar()}
+
+    <section class="panel">
+      <h3 class="panel-title">Choose a guest to see their full report</h3>
+      <div class="glist">
+        ${GUESTS.map(guestListRow).join("")}
+      </div>
+    </section>
+
+    <p class="panel-footnote panel-footnote--muted">${GENERAL_NOTE}</p>`;
+}
+
+// ===== INSIGHTS PAGE (what's working on Instagram) =====
+function chartRow(label, value, max, valueLabel) {
+  const pct = max > 0 ? Math.round((value / max) * 100) : 0;
+  const display = valueLabel !== undefined ? valueLabel : fmt(value);
+  return `
+    <div class="compare-row">
+      <span class="compare-label">${label}</span>
+      <div class="compare-track"><div class="compare-fill compare-fill--brand" style="width:${pct}%"></div></div>
+      <span class="compare-value">${display}</span>
+    </div>`;
+}
+
+function anecdoteChip(a) {
+  return `
+    <div class="chip">
+      <span class="chip-views">${fmt(a.views)}</span>
+      <span class="chip-title">\u201C${a.title}\u201D</span>
+      <span class="chip-guest">${a.guest}</span>
+    </div>`;
+}
+
+function renderInsightsPage() {
+  const anecdoteTotal = PATTERNS.anecdotes.reduce((s, a) => s + a.views, 0);
+  const maxCompare = Math.max(anecdoteTotal, PATTERNS.generalViews);
+  const maxReels = Math.max(...REEL_COUNTS.map((r) => r.count));
+
+  return `
+    <h2 class="page-title">What's actually working on Instagram</h2>
+    <p class="page-sub">${PATTERNS.intro}</p>
+
+    <section class="panel">
+      <h3 class="panel-title">Specific stories beat general advice</h3>
+      <div class="chip-row">
+        ${PATTERNS.anecdotes.map(anecdoteChip).join("")}
+      </div>
+      <p class="panel-footnote">${PATTERNS.anecdoteNote}</p>
+      <div class="chart-block">
+        ${chartRow("3 guest stories", anecdoteTotal, maxCompare)}
+        ${chartRow(PATTERNS.generalCount + " reflections", PATTERNS.generalViews, maxCompare)}
+      </div>
+      <p class="panel-footnote">${PATTERNS.generalNote}</p>
+    </section>
+
+    <section class="panel">
+      <h3 class="panel-title">Room to do more</h3>
+      <p class="panel-footnote panel-footnote--top">Reels published per guest so far \u2014 a few guests have a lot more usable material than what's made it onto Instagram.</p>
+      <div class="chart-block">
+        ${REEL_COUNTS.map((r) => chartRow(r.name, r.count, maxReels, r.count === 1 ? "1 reel" : r.count + " reels")).join("")}
+      </div>
+    </section>
+
+    <section class="panel">
+      <h3 class="panel-title">Who's over-performing</h3>
+      <p class="panel-footnote panel-footnote--top">${PATTERNS.standoutNote}</p>
+    </section>
+
+    <section class="panel">
+      <h3 class="panel-title">What makes people comment</h3>
+      <p class="panel-footnote panel-footnote--top">${PATTERNS.commentNote}</p>
+    </section>
+
+    <div class="highlight">
+      <span class="highlight-icon" aria-hidden="true">&#10022;</span>
+      <div>
+        <p class="highlight-label">Bottom line</p>
+        <p class="highlight-text">${PATTERNS.bottomLine}</p>
+      </div>
+    </div>`;
+}
+
+// ===== NAV =====
+function renderNav(activeId) {
+  const overviewActive = activeId === "overview" ? " nav-item--active" : "";
+  const insightsActive = activeId === "insights" ? " nav-item--active" : "";
+  const items = GUESTS.map((g) => {
+    const active = g.id === activeId ? " nav-item--active" : "";
+    return `<button class="nav-item${active}" data-id="${g.id}" type="button">${g.name}</button>`;
+  }).join("");
+  return `
+    <button class="nav-item nav-item--overview${overviewActive}" data-id="overview" type="button">Overview</button>
+    <button class="nav-item nav-item--overview${insightsActive}" data-id="insights" type="button">Insights</button>
+    <p class="nav-heading">Guests</p>
+    ${items}`;
+}
+
+function renderSelect(activeId) {
+  const opts = [
+    `<option value="overview"${activeId === "overview" ? " selected" : ""}>Overview</option>`,
+    `<option value="insights"${activeId === "insights" ? " selected" : ""}>Insights</option>`
+  ].concat(GUESTS.map((g) => `<option value="${g.id}"${g.id === activeId ? " selected" : ""}>${g.name}</option>`));
+  return opts.join("");
+}
+
+// ===== APP STATE =====
+let currentId = "overview";
+
+function render() {
+  const navRoot = document.getElementById("nav");
+  const selectRoot = document.getElementById("navSelect");
+  const main = document.getElementById("main");
+
+  navRoot.innerHTML = renderNav(currentId);
+  selectRoot.innerHTML = renderSelect(currentId);
+
+  if (currentId === "overview") {
+    main.innerHTML = renderOverviewPage();
+  } else if (currentId === "insights") {
+    main.innerHTML = renderInsightsPage();
+  } else {
+    const g = GUESTS.find((x) => x.id === currentId);
+    main.innerHTML = g ? renderGuestPage(g) : renderOverviewPage();
+  }
+
+  navRoot.querySelectorAll(".nav-item").forEach((btn) => {
+    btn.addEventListener("click", () => selectView(btn.dataset.id));
+  });
+  main.querySelectorAll(".glist-row").forEach((btn) => {
+    btn.addEventListener("click", () => selectView(btn.dataset.id));
+  });
+  const backBtn = document.getElementById("backBtn");
+  if (backBtn) backBtn.addEventListener("click", () => selectView("overview"));
+}
+
+function selectView(id) {
+  currentId = id;
+  render();
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+function init() {
+  document.getElementById("navSelect").addEventListener("change", (e) => selectView(e.target.value));
+  render();
+}
+
+document.addEventListener("DOMContentLoaded", init);
+
+</script>
+</body>
+</html>
